@@ -3,7 +3,7 @@ private class ExternalAccountServiceTest {
 
     @IsTest
     static void createsWhenNoExternalId() {
-        Account acc = new Account(Name = 'Synthetic Sync Account');
+        Account acc = new Account(Name = 'Sample Sync Account');
         insert acc;
         insert new Contact(FirstName = 'Jo', LastName = 'Example', AccountId = acc.Id, Email = 'jo@example.com');
         Test.setMock(HttpCalloutMock.class, new ExternalAccountMock());
@@ -20,7 +20,7 @@ private class ExternalAccountServiceTest {
 
     @IsTest
     static void updatesWhenExternalIdExists() {
-        Account acc = new Account(Name = 'Synthetic Sync Account 2', External_Account_Id__c = 'EXT-2002');
+        Account acc = new Account(Name = 'Sample Sync Account 2', External_Account_Id__c = 'EXT-2002');
         insert acc;
         Test.setMock(HttpCalloutMock.class, new ExternalAccountMock());
 
@@ -34,7 +34,7 @@ private class ExternalAccountServiceTest {
 
     @IsTest
     static void throwsOnHttpError() {
-        Account acc = new Account(Name = 'Synthetic Error Account');
+        Account acc = new Account(Name = 'Sample Error Account');
         insert acc;
         ExternalAccountMock mock = new ExternalAccountMock();
         mock.statusCode = 500;

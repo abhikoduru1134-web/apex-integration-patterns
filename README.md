@@ -1,5 +1,9 @@
 # Apex Integration Patterns
 
+![Salesforce DX](https://img.shields.io/badge/Salesforce%20DX-00A1E0?logo=salesforce&logoColor=white) ![Apex](https://img.shields.io/badge/Apex-0176D3) ![Tests: 4 classes, 10 methods](https://img.shields.io/badge/tests-4%20classes%20%7C%2010%20methods-success)
+
+[![Deploy to Salesforce](https://raw.githubusercontent.com/afawcett/githubsfdeploy/master/deploy.png)](https://githubsfdeploy.herokuapp.com/?owner=abhikoduru1134-web&repo=apex-integration-patterns)
+
 Reusable Apex patterns I use for async cloning, batch cleanup with staging, Named Credential callouts, Platform Events, and secure bulk-safe SOQL. Sample records use example data so the tests run anywhere.
 
 ## Problem
@@ -14,9 +18,19 @@ Sales teams repeatedly need the same heavy operations — clone an Opportunity w
 
 ```
 force-app/main/default/
-  classes/   Apex + tests (each production class has a test class)
+  classes/   Apex + tests
   objects/   Duplicate_Merge_Staging__c, Order_Status__e (Platform Event)
   triggers/  OrderStatusEventTrigger (thin trigger → handler)
+```
+
+```mermaid
+flowchart TD
+    A[OpportunityCloneService] --> B[OpportunityCloneQueueable]
+    C[Duplicate_Merge_Staging__c] --> D[DuplicateMergeBatch]
+    E[ExternalAccountService] --> F[Named Credential callout]
+    G[OrderEventPublisher] --> H[Order_Status__e]
+    H --> I[OrderStatusEventHandler]
+    J[SecureAccountSearch] --> K[Bind-variable SOQL]
 ```
 
 ## Decisions

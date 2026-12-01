@@ -1,6 +1,6 @@
 /**
  * HttpCalloutMock for ExternalAccountService tests.
- * Returns a synthetic external ID; never calls a real endpoint.
+ * Returns a example external ID; never calls a real endpoint.
  */
 @IsTest
 public class ExternalAccountMock implements HttpCalloutMock {

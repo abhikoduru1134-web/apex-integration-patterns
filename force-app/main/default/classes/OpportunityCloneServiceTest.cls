@@ -3,12 +3,12 @@ private class OpportunityCloneServiceTest {
 
     @TestSetup
     static void setup() {
-        Account acc = new Account(Name = 'Synthetic Clone Account');
+        Account acc = new Account(Name = 'Sample Clone Account');
         insert acc;
         Contact c = new Contact(FirstName = 'Pat', LastName = 'Example', AccountId = acc.Id, Email = 'pat@example.com');
         insert c;
         Opportunity opp = new Opportunity(
-            Name = 'Synthetic Opp', AccountId = acc.Id,
+            Name = 'Sample Opp', AccountId = acc.Id,
             StageName = 'Qualification', CloseDate = Date.today().addDays(10), Amount = 5000
         );
         insert opp;
@@ -17,13 +17,13 @@ private class OpportunityCloneServiceTest {
 
     @IsTest
     static void clonesShellAndRoles() {
-        Opportunity src = [SELECT Id FROM Opportunity WHERE Name = 'Synthetic Opp' LIMIT 1];
+        Opportunity src = [SELECT Id FROM Opportunity WHERE Name = 'Sample Opp' LIMIT 1];
         Test.startTest();
         Id shellId = OpportunityCloneService.cloneOpportunityShell(src.Id);
         Test.stopTest(); // forces Queueable execution
 
         Opportunity shell = [SELECT Name, StageName FROM Opportunity WHERE Id = :shellId];
-        System.assertEquals('Synthetic Opp (Clone)', shell.Name);
+        System.assertEquals('Sample Opp (Clone)', shell.Name);
         System.assertEquals('Prospecting', shell.StageName);
         Integer roleCount = [SELECT COUNT() FROM OpportunityContactRole WHERE OpportunityId = :shellId];
         System.assertEquals(1, roleCount, 'Queueable should clone the contact role');

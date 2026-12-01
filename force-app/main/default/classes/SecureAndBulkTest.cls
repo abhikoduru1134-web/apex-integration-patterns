@@ -3,8 +3,8 @@ private class SecureAndBulkTest {
 
     @TestSetup
     static void setup() {
-        Account a1 = new Account(Name = 'Synthetic Alpha', Industry = 'Technology', BillingCity = 'Austin');
-        Account a2 = new Account(Name = 'Synthetic Beta', Industry = 'Technology', BillingCity = 'Dallas');
+        Account a1 = new Account(Name = 'Sample Alpha', Industry = 'Technology', BillingCity = 'Austin');
+        Account a2 = new Account(Name = 'Sample Beta', Industry = 'Technology', BillingCity = 'Dallas');
         insert new List<Account>{ a1, a2 };
         insert new List<Contact>{
             new Contact(FirstName = 'A', LastName = 'One', AccountId = a1.Id, Email = 'a.one@example.com'),
@@ -14,8 +14,8 @@ private class SecureAndBulkTest {
     }
 
     @IsTest
-    static void searchByNameFindsSynthetic() {
-        List<Account> results = SecureAccountSearch.searchByName('Synthetic Alpha');
+    static void searchByNameFindsSample() {
+        List<Account> results = SecureAccountSearch.searchByName('Sample Alpha');
         System.assertEquals(1, results.size());
     }
 
@@ -31,7 +31,7 @@ private class SecureAndBulkTest {
 
     @IsTest
     static void bulkGroupingWorks() {
-        Set<Id> ids = new Map<Id, Account>([SELECT Id FROM Account WHERE Name LIKE 'Synthetic%']).keySet();
+        Set<Id> ids = new Map<Id, Account>([SELECT Id FROM Account WHERE Name LIKE 'Sample%']).keySet();
         Map<Id, List<Contact>> grouped = BulkSafeExamples.contactsByAccount(ids);
         Integer total = 0;
         for (List<Contact> cs : grouped.values()) total += cs.size();
@@ -40,7 +40,7 @@ private class SecureAndBulkTest {
 
     @IsTest
     static void publishEventSucceeds() {
-        Account acc = [SELECT Id FROM Account WHERE Name = 'Synthetic Alpha' LIMIT 1];
+        Account acc = [SELECT Id FROM Account WHERE Name = 'Sample Alpha' LIMIT 1];
         // Use Account Id as a stand-in order identifier for publish-only coverage.
         Database.SaveResult sr = OrderEventPublisher.publishStatus(acc.Id, 'Activated');
         System.assertEquals(true, sr.isSuccess());

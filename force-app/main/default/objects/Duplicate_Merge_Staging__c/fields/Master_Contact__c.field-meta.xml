@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Master_Contact__c</fullName>
+    <label>Master Contact</label>
+    <type>Lookup</type>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Master Staging Rows</relationshipLabel>
+    <relationshipName>Master_Staging_Rows</relationshipName>
+    <required>true</required>
+</CustomField>

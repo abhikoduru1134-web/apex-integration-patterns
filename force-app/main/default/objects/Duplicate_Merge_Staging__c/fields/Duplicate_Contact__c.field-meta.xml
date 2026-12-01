@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Duplicate_Contact__c</fullName>
+    <label>Duplicate Contact</label>
+    <type>Lookup</type>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Duplicate Staging Rows</relationshipLabel>
+    <relationshipName>Duplicate_Staging_Rows</relationshipName>
+    <required>true</required>
+</CustomField>

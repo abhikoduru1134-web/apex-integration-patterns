@@ -1,6 +1,6 @@
 # Apex Integration Patterns
 
-Sanitized Salesforce DX portfolio code demonstrating production Apex patterns: asynchronous cloning, batch data cleanup with staging, Named Credential callouts, Platform Events, and secure bulk-safe SOQL. All data is synthetic. No client code or org metadata is included.
+Reusable Apex patterns I use for async cloning, batch cleanup with staging, Named Credential callouts, Platform Events, and secure bulk-safe SOQL. Sample records use example data so the tests run anywhere.
 
 ## Problem
 Sales teams repeatedly need the same heavy operations — clone an Opportunity with its contacts, merge duplicate Contacts in bulk, sync accounts to an external system, notify downstream systems of status changes — without hitting governor limits, leaking SOQL injection risk, or coupling Salesforce to external uptime.
@@ -37,7 +37,5 @@ sf project deploy start --source-dir force-app --target-org <your-sandbox>
 ```bash
 sf apex run test --target-org <your-sandbox> --code-coverage --result-format human
 ```
-Callout tests use `HttpCalloutMock` (`ExternalAccountMock`) — no real external calls in tests. Batch/Queueable tests use `Test.startTest()`/`Test.stopTest()` to force async execution. All test data is synthetic (`@example.com` emails, sample account names).
+Callout tests use `HttpCalloutMock` (`ExternalAccountMock`) — no real external calls in tests. Batch/Queueable tests use `Test.startTest()`/`Test.stopTest()` to force async execution. Test data uses `@example.com` emails and sample account names.
 
-## Resume patterns shown (genericized)
-Queueable Opportunity cloning · Batch duplicate-Contact merge with staging · REST account sync (create-or-update by external ID) · Platform Events / event-driven decoupling · SOQL-injection remediation · Governor-limit refactoring (SOQL/DML outside loops, wrapper collections). External system names, identifiers, and business rules from production work have been replaced with generic equivalents.
